@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-manrope);
+  --font-serif: var(--font-playfair);
+}
+
+@theme {
+  /* preto quente, bordô e osso */
+  --color-ink-950: #0b0a0b;
+  --color-ink-900: #151314;
+  --color-ink-800: #3a3033;
+  --color-ink-700: #5c1622;
+  --color-ink-100: #efe6e3;
+  --color-bone: #f5f1ec;
+  --color-bone-200: #ebe3da;
+  /* acento: texto sobre fundo escuro */
+  --color-rouge: #e0737b;
+  /* acento sólido (botões) com texto branco */
+  --color-rouge-600: #a51d2d;
+  /* acento: texto sobre fundo claro */
+  --color-rouge-700: #8e1a26;
+  --color-focus: #e0737b;
+}
+
+html {
+  /* cor do "elástico" do scroll (topo e rodapé são escuros) */
+  background: var(--color-ink-950);
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--color-bone);
+  color: var(--color-ink-900);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+
+/* Intro: some sozinha mesmo se o JS atrasar; não aparece para quem prefere menos movimento */
+.intro-fallback {
+  animation: intro-hide 0.4s ease 3s forwards;
+}
+@keyframes intro-hide {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-fallback {
+    display: none;
+  }
+}
+
+
+/* ===== Spotlight: brilho que segue o cursor (cards) ===== */
+.spot {
+  --x: 50%;
+  --y: 50%;
+  position: relative;
+  isolation: isolate;
+}
+.spot::before,
+.spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+/* luz interna */
+.spot::before {
+  z-index: -1;
+  background: radial-gradient(26rem circle at var(--x) var(--y), rgba(224,115,123, 0.14), transparent 45%);
+}
+/* borda que acende */
+.spot::after {
+  padding: 1px;
+  background: radial-gradient(18rem circle at var(--x) var(--y), rgba(224,115,123, 0.95), transparent 50%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.spot-grid:hover .spot::after {
+  opacity: 0.6;
+}
+.spot:hover::before,
+.spot-grid .spot:hover::after {
+  opacity: 1;
+}
+@media (hover: none) {
+  .spot::before,
+  .spot::after {
+    display: none;
+  }
+}
+
+/* Arco (topo semicircular, base levemente arredondada). Valores elípticos para não colapsar o raio da base. */
+.arch {
+  border-radius: 50% 50% 2rem 2rem / 40% 40% 2rem 2rem;
+}
