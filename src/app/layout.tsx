@@ -32,7 +32,8 @@ export const metadata: Metadata = {
     description: site.description,
     images: [
       {
-        url: "/og.png",
+        url: "/og.jpg",
+        type: "image/jpeg",
         width: 1200,
         height: 630,
         alt: "Elizete Galassi, Advocacia Criminal em Ituverava-SP",
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: site.title,
     description: site.description,
-    images: ["/og.png"],
+    images: ["/og.jpg"],
   },
   robots: { index: true, follow: true },
 };
