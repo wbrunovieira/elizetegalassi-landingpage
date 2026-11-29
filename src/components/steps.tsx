@@ -7,7 +7,7 @@ import { SectionHeading } from "./ui/section-heading";
 const steps = [
   {
     title: "Contato",
-    text: "Você ou alguém da família envia uma mensagem ou liga, a qualquer hora, inclusive de madrugada e em fins de semana.",
+    text: "Você ou alguém da família envia uma mensagem ou liga, a qualquer hora, inclusive à noite, em fins de semana e feriados.",
   },
   {
     title: "Análise do caso",

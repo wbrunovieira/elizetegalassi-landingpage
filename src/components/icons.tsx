@@ -176,3 +176,17 @@ export const DoorIcon = (p: P) => (
     <path d="M3 21h18M15 3v18M11.5 12h.01" />
   </svg>
 );
+
+export const KeyIcon = (p: P) => (
+  <svg viewBox="0 0 24 24" {...base} {...p}>
+    <circle cx="8" cy="15" r="4" />
+    <path d="m11 12 9-9M17 6l3 3M15 8l2 2" />
+  </svg>
+);
+
+export const UsersIcon = (p: P) => (
+  <svg viewBox="0 0 24 24" {...base} {...p}>
+    <circle cx="9" cy="8" r="3.2" />
+    <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3 3 0 0 1 0 6M18 14.2c2 .7 3 2.8 3 5.8" />
+  </svg>
+);

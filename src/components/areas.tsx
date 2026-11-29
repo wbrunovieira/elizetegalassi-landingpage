@@ -3,6 +3,8 @@ import {
   ArrowIcon,
   DoorIcon,
   GavelIcon,
+  KeyIcon,
+  UsersIcon,
   ScaleIcon,
   SearchDocIcon,
   ShieldIcon,
@@ -19,39 +21,53 @@ type Area = {
   text: string;
   tags: string[];
   featured?: boolean;
+  wide?: boolean;
 };
 
 const areas: Area[] = [
   {
     icon: DoorIcon,
-    title: "Prisão em flagrante",
-    text: "Acompanhamento na delegacia desde as primeiras horas, orientação à família e atuação na audiência de custódia, com pedidos como liberdade provisória ou relaxamento da prisão quando cabíveis.",
-    tags: ["Delegacia", "Audiência de custódia", "Liberdade provisória", "Plantão 24h"],
+    title: "Prisão em flagrante e audiência de custódia",
+    text: "Acompanhamento na delegacia desde as primeiras horas e atuação na audiência de custódia, onde o juiz analisa a legalidade da prisão.",
+    tags: ["Delegacia", "Audiência de custódia", "Liberdade provisória"],
     featured: true,
   },
   {
     icon: SearchDocIcon,
     title: "Inquérito policial",
-    text: "Acompanhamento de depoimentos e acesso aos autos da investigação, para que você saiba em que condição está sendo ouvido.",
+    text: "Acompanhamento de depoimentos e acesso aos autos, para que você saiba em que condição está sendo investigado.",
     tags: ["Depoimentos", "Investigação"],
   },
   {
     icon: GavelIcon,
-    title: "Processo criminal",
-    text: "Defesa em todas as fases do processo: resposta à acusação, audiências, Tribunal do Júri e recursos.",
-    tags: ["Audiências", "Júri", "Recursos"],
+    title: "Defesa em ação penal",
+    text: "Defesa técnica em todas as fases do processo, da resposta à acusação às audiências e à sentença.",
+    tags: ["Resposta à acusação", "Audiências"],
   },
   {
-    icon: ShieldIcon,
-    title: "Falsas acusações",
-    text: "Orientação a quem é alvo de uma acusação que contesta, com análise cuidadosa de provas, versões e testemunhas.",
-    tags: ["Análise de provas", "Defesa"],
+    icon: UsersIcon,
+    title: "Tribunal do Júri",
+    text: "Atuação nos processos de crimes dolosos contra a vida, da fase de pronúncia ao julgamento em plenário.",
+    tags: ["Pronúncia", "Plenário"],
+  },
+  {
+    icon: KeyIcon,
+    title: "Habeas corpus",
+    text: "Medida prevista na Constituição para proteger a liberdade de quem sofre ou está ameaçado de sofrer uma prisão ilegal.",
+    tags: ["Liberdade", "Tribunais"],
   },
   {
     icon: ScaleIcon,
     title: "Execução penal",
     text: "Acompanhamento do cumprimento da pena e dos direitos previstos na Lei de Execução Penal.",
     tags: ["Progressão de regime", "Remição", "Livramento condicional"],
+  },
+  {
+    icon: ShieldIcon,
+    title: "Falsas acusações",
+    text: "Orientação a quem é alvo de uma acusação que contesta, com análise cuidadosa de provas, versões e testemunhas.",
+    tags: ["Análise de provas", "Defesa"],
+    wide: true,
   },
 ];
 
@@ -76,12 +92,12 @@ export function Areas() {
 
         <SpotlightGrid as="div">
           <Stagger as="ul" className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-            {areas.map(({ icon: Icon, title, text, tags, featured }, i) => (
+            {areas.map(({ icon: Icon, title, text, tags, featured, wide }, i) => (
               <StaggerItem
                 as="li"
                 key={title}
                 className={`spot group flex flex-col overflow-hidden rounded-[1.75rem] border border-ink-900/[0.08] bg-white p-7 shadow-[0_1px_2px_rgba(21,19,20,0.04)] transition-shadow duration-500 hover:shadow-[0_30px_70px_-30px_rgba(21,19,20,0.35)] sm:p-8 ${
-                  featured ? "sm:col-span-2 lg:row-span-1" : ""
+                  featured ? "sm:col-span-2" : wide ? "lg:col-span-2" : ""
                 }`}
               >
                 {featured && (

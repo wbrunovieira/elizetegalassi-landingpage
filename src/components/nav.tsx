@@ -82,6 +82,17 @@ export function Nav() {
         transition={{ duration: 0.8, ease, delay: delay - 0.1 }}
         className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4"
       >
+        {/* celular: telefone e WhatsApp sempre visíveis no topo */}
+        <div className="mx-auto mb-2 grid max-w-6xl grid-cols-2 overflow-hidden rounded-full border border-bone/10 bg-ink-950/85 text-xs font-semibold backdrop-blur-xl sm:hidden">
+          <a href={site.phoneHref} className="flex h-9 items-center justify-center gap-2 border-r border-bone/10 text-bone">
+            <PhoneIcon className="h-4 w-4 text-rouge" />
+            {site.phoneDisplay}
+          </a>
+          <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" className="flex h-9 items-center justify-center gap-2 text-bone">
+            <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
+            WhatsApp
+          </a>
+        </div>
         <div
           className={`relative mx-auto flex max-w-6xl items-center justify-between rounded-full py-2 pr-2 pl-3 transition-[background-color,box-shadow,border-color,backdrop-filter] duration-500 sm:pl-4 ${
             scrolled || open
@@ -189,7 +200,7 @@ export function Nav() {
             animate={{ clipPath: "circle(150% at calc(100% - 44px) 40px)" }}
             exit={{ clipPath: "circle(0% at calc(100% - 44px) 40px)" }}
             transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-0 z-40 flex flex-col bg-ink-950 px-6 pt-28 pb-10 lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col bg-ink-950 px-6 pt-40 pb-10 sm:pt-28 lg:hidden"
           >
             <div
               aria-hidden="true"

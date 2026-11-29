@@ -53,6 +53,7 @@ const jsonLd = {
         "Prisão em flagrante",
         "Audiência de custódia",
         "Tribunal do Júri",
+        "Habeas corpus",
         "Execução penal",
       ],
     },

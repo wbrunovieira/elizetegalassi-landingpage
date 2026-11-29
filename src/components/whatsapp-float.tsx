@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useState } from "react";
 import { site } from "@/lib/site";
-import { WhatsAppIcon } from "./icons";
+import { PhoneIcon, WhatsAppIcon } from "./icons";
 
 /** Aparece só depois que o CTA do hero sai da tela, para não duplicar o botão. */
 export function WhatsAppFloat() {
@@ -15,6 +15,21 @@ export function WhatsAppFloat() {
     <AnimatePresence>
       {visible && (
         <motion.a
+          key="tel"
+          href={site.phoneHref}
+          aria-label="Ligar para a Dra. Elizete"
+          initial={{ opacity: 0, scale: 0.6, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.6, y: 20 }}
+          transition={{ type: "spring", stiffness: 300, damping: 22, delay: 0.05 }}
+          className="fixed right-4 bottom-[5.5rem] z-30 grid h-12 w-12 place-items-center rounded-full bg-rouge-600 text-white shadow-lg md:hidden"
+        >
+          <PhoneIcon className="h-5 w-5" />
+        </motion.a>
+      )}
+      {visible && (
+        <motion.a
+          key="wa"
           href={site.whatsappHref}
           target="_blank"
           rel="noopener noreferrer"

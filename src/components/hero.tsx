@@ -74,20 +74,20 @@ export function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-rouge/25 to-transparent" />
       </div>
 
-      <div className="mx-auto grid min-h-[100svh] max-w-6xl items-center gap-16 px-5 pt-32 pb-20 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10 lg:pt-28 lg:pb-24">
+      <div className="mx-auto grid min-h-[100svh] max-w-6xl items-center gap-16 px-5 pt-40 pb-20 sm:px-8 sm:pt-32 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10 lg:pt-28 lg:pb-24">
         {/* ===== texto ===== */}
         <div>
           <motion.p
             {...fade(0)}
-            className="flex items-center gap-3 text-xs font-semibold tracking-[0.24em] text-rouge uppercase"
+            className="flex items-center gap-3 text-[0.68rem] font-semibold tracking-[0.14em] whitespace-nowrap text-rouge uppercase sm:text-xs sm:tracking-[0.24em]"
           >
             <motion.span
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 0.9, ease: easeInOut, delay: d }}
-              className="h-px w-10 origin-left bg-rouge"
+              className="h-px w-6 origin-left bg-rouge sm:w-10"
             />
-            Elizete Galassi · Advogada
+            Elizete Galassi · {site.oab}
           </motion.p>
 
           <h1
@@ -105,8 +105,8 @@ export function Hero() {
             {...fade(0.45)}
             className="mt-7 max-w-lg text-base leading-relaxed text-bone/80 sm:text-lg"
           >
-            Defesa técnica em prisão em flagrante, inquérito, processo criminal e execução penal.
-            Atendimento 24 horas, inclusive em plantões e audiências de custódia.
+            Defesa técnica em prisão em flagrante, inquérito, ação penal, Júri, habeas corpus e
+            execução penal. Plantão para noites, fins de semana e feriados.
           </motion.p>
 
           {/* CTAs */}

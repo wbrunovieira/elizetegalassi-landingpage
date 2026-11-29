@@ -3,7 +3,7 @@ export type Faq = { q: string; a: string[] };
 /** Conteúdo informativo (Provimento 205/2021). Sem promessa de resultado. */
 export const faqs: Faq[] = [
   {
-    q: "Alguém da minha família foi preso em flagrante. O que fazer agora?",
+    q: "Meu familiar foi preso em flagrante. E agora?",
     a: [
       "Descubra para qual delegacia a pessoa foi levada e entre em contato com um advogado o quanto antes. A pessoa presa tem direito de permanecer em silêncio, de comunicar a família e de ser assistida por advogado.",
       "Em regra, ela deve ser apresentada a um juiz em até 24 horas, na audiência de custódia. Esse é um momento importante para a defesa, por isso o acompanhamento desde o início faz diferença.",

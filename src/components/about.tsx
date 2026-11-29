@@ -5,7 +5,7 @@ import { LogoMark } from "./logo";
 import { SectionHeading } from "./ui/section-heading";
 
 const principles = [
-  { title: "Presença", text: "Atendimento 24 horas, porque uma prisão não escolhe horário." },
+  { title: "Presença", text: "Plantão à noite, em fins de semana e feriados, porque uma prisão não escolhe horário." },
   { title: "Defesa técnica", text: "Cada ato é preparado com estudo dos autos e das provas." },
   { title: "Sigilo absoluto", text: "O que você conta fica protegido pelo sigilo profissional." },
   { title: "Clareza com a família", text: "Explicações diretas, sem juridiquês, em cada etapa." },
@@ -55,6 +55,9 @@ export function About() {
               Toda pessoa tem direito a uma defesa técnica e a ser ouvida. O trabalho parte desse
               princípio: análise cuidadosa dos fatos, presença nos momentos decisivos e explicações
               claras para que você entenda o que está acontecendo.
+            </p>
+            <p className="mt-4 inline-block rounded-md border border-dashed border-rouge-700/60 bg-rouge/15 px-2.5 py-1 font-mono text-sm text-ink-900">
+              {site.formacao}
             </p>
           </SectionHeading>
 
